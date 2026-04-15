@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PsyHub | Экосистема для психологов Казахстана</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a1217;
+            color: #eef2f5;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Фоновое изображение */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.ibb.co.com/Lhzk9xPF/pexels-serhii-barkanov-2144469453-35061637.jpg') no-repeat center center/cover;
+            filter: brightness(0.3) contrast(1.1);
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(8, 25, 30, 0.85) 0%, rgba(2, 15, 20, 0.92) 100%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 32px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Glassmorphism */
+        .glass-card, .glass-card-dark {
+            background: rgba(20, 35, 45, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-radius: 32px;
+            border: 1px solid rgba(80, 160, 140, 0.25);
+            transition: transform 0.25s ease, background 0.3s, border-color 0.3s;
+        }
+        .glass-card:hover, .glass-card-dark:hover {
+            background: rgba(30, 55, 65, 0.65);
+            border-color: rgba(80, 180, 155, 0.5);
+            transform: translateY(-4px);
+        }
+        .glass-card-dark {
+            background: rgba(10, 20, 25, 0.7);
+        }
+
+        /* Hero — теперь без отступа сверху */
+        .hero {
+            padding: 40px 0 60px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+            min-height: 100vh;
+        }
+        .hero-content { flex: 1.2; }
+        .hero-badge {
+            background: rgba(44, 140, 122, 0.25);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #9fd3c7;
+            border: 1px solid rgba(80, 160, 140, 0.4);
+        }
+        .hero h1 {
+            font-size: 58px;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 24px;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #c5dce3;
+            margin-bottom: 32px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 32px;
+            flex-wrap: wrap;
+        }
+        .stat-item h3 {
+            font-size: 34px;
+            font-weight: 800;
+            color: #7fc1b5;
+        }
+        .hero-visual {
+            flex: 1;
+            background: rgba(20, 50, 55, 0.5);
+            backdrop-filter: blur(16px);
+            border-radius: 48px;
+            padding: 45px 20px;
+            text-align: center;
+            border: 1px solid rgba(80, 160, 140, 0.4);
+        }
+        .hero-visual i {
+            font-size: 58px;
+            color: #7fc1b5;
+            margin: 0 10px;
+        }
+
+        section { padding: 75px 0; border-bottom: 1px solid rgba(80, 160, 140, 0.2); }
+        .section-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            letter-spacing: -0.3px;
+            text-align: center;
+        }
+        .section-sub {
+            font-size: 18px;
+            color: #b0ced8;
+            max-width: 750px;
+            margin: 0 auto 45px auto;
+            text-align: center;
+        }
+        .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .grid-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+        .pillar {
+            background: rgba(15, 35, 40, 0.6);
+            backdrop-filter: blur(12px);
+            padding: 32px 24px;
+            border-radius: 28px;
+            border: 1px solid rgba(80, 160, 140, 0.2);
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .pillar:hover {
+            background: rgba(44, 140, 122, 0.2);
+            border-color: #7fc1b5;
+        }
+        .icon-large { font-size: 44px; color: #7fc1b5; margin-bottom: 20px; display: block; }
+        .price-badge { font-size: 32px; font-weight: 800; color: #9fd3c7; }
+        .badge-flat {
+            background: rgba(44, 140, 122, 0.2);
+            padding: 4px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 16px;
+            color: #7fc1b5;
+        }
+        .footnote {
+            margin-top: 40px;
+            padding: 32px 0 48px;
+            text-align: center;
+            color: #8aaeb9;
+            font-size: 13px;
+            border-top: 1px solid rgba(80, 160, 140, 0.2);
+        }
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 42px; }
+            .section-title { font-size: 32px; }
+            .grid-2col, .grid-3col { grid-template-columns: 1fr; }
+            .container { padding: 0 24px; }
+            .hero { min-height: auto; padding: 30px 0 50px; }
+        }
+        .quote-text {
+            font-style: italic;
+            border-left: 3px solid #7fc1b5;
+            padding-left: 20px;
+            margin: 20px 0;
+        }
+        hr {
+            border-color: rgba(80, 160, 140, 0.2);
+            margin: 20px 0;
+        }
+        .center-text {
+            text-align: center;
+        }
+        .market-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .market-stat-card {
+            background: rgba(0,0,0,0.3);
+            padding: 24px;
+            border-radius: 24px;
+            text-align: center;
+        }
+        .market-stat-card h4 {
+            font-size: 28px;
+            color: #7fc1b5;
+        }
+        @media (max-width: 800px) {
+            .market-stats { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero — сразу, без навигации -->
+<div class="container">
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-shield-alt"></i> Профессиональная экосистема</div>
+            <h1>Единая среда для настоящих психологов</h1>
+            <p>Шифрованный видеозвонок, календарь, игры, лента новостей. И жёсткий отсев самозванцев — чтобы клиенты доверяли профессионалам, а психологи зарабатывали больше.</p>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                <a href="#" class="btn-primary" style="background: #2c8c7a; border: none; padding: 12px 32px; border-radius: 40px; font-weight: 600; color: white; cursor: pointer; transition: 0.2s; display: inline-block; text-decoration: none; box-shadow: 0 4px 15px rgba(44, 140, 122, 0.3);">Стать психологом</a>
+                <a href="#" class="btn-outline" style="border: 1.5px solid #7fc1b5; background: transparent; padding: 12px 32px; border-radius: 40px; font-weight: 600; color: #eef2f5; text-decoration: none;">Для клиентов</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item"><h3>7 000+</h3><span>психологов в РК</span></div>
+                <div class="stat-item"><h3>₸150–250 млрд</h3><span>ёмкость рынка</span></div>
+                <div class="stat-item"><h3>−30% времени</h3><span>на администрирование</span></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <i class="fas fa-video"></i> <i class="fas fa-comments"></i> <i class="fas fa-calendar-alt"></i> <i class="fas fa-gamepad"></i>
+            <p style="margin-top: 20px; font-weight: 500;">Видео + Чат + Календарь + Игры</p>
+            <p style="font-size: 14px;">Верификация • Новости • Анкеты</p>
+        </div>
+    </div>
+</div>
+
+<!-- ПРОБЛЕМА: ИНФОЦЫГАНЕ -->
+<section id="problem">
+    <div class="container">
+        <div class="grid-2col">
+            <div class="glass-card" style="padding: 36px;">
+                <div class="badge-flat"><i class="fas fa-exclamation-triangle"></i> Угроза рынку</div>
+                <h2 style="font-size: 28px; margin-bottom: 16px;">Инфоцыгане забирают миллиарды</h2>
+                <p>Псевдопсихологи без дипломов занимают до 30–40% видимого рынка. Ежегодно десятки миллиардов тенге уходят мошенникам, а реальные специалисты теряют клиентов и репутацию.</p>
+                <div class="quote-text">
+                    <i class="fas fa-quote-left" style="color:#7fc1b5; margin-right: 8px;"></i> Я потеряла 500 000 тенге за курс, где задания были: печь шелпеки, улыбаться и писать письма себе. Испортила отношения с родителями — хотя хотела наладить.
+                    <div style="margin-top: 8px; font-size: 14px; color:#9fd3c7;">— Меруерт Раисова, Астана</div>
+                </div>
+                <p><strong>Масштаб проблемы:</strong> только за год заблокировано более 6 000 сайтов с псевдопсихологическими курсами. Депутаты называют это "ментальной эпидемией".</p>
+            </div>
+            <div class="glass-card" style="padding: 36px;">
+                <div class="badge-flat"><i class="fas fa-tools"></i> Зоопарк инструментов</div>
+                <h3 style="font-size: 24px; margin-bottom: 16px;">Zoom + WhatsApp + Google Calendar + Telegram</h3>
+                <p>Психологи тратят 15–20 часов в месяц на администрирование. Нет единого профиля клиента, медицинского шифрования и аналитики.</p>
+                <p style="margin-top: 24px;"><strong>Потеря дохода:</strong> ~400 000 ₸/мес на администрировании вместо новых клиентов.</p>
+                <hr>
+                <p><i class="fas fa-check-circle" style="color:#7fc1b5;"></i> <strong>Наше решение:</strong> экосистема, где всё собрано в одном защищённом пространстве.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- МАСШТАБ РЫНКА — текст централизован -->
+<section id="market">
+    <div class="container">
+        <h2 class="section-title">Рынок психологии в Казахстане</h2>
+        <p class="section-sub">Данные аналитических агентств и государственной статистики</p>
+        
+        <div class="market-stats">
+            <div class="market-stat-card"><h4>300 000+</h4><p>на психиатрическом учёте</p></div>
+            <div class="market-stat-card"><h4>368</h4><p>дефицит врачей-психиатров</p></div>
+            <div class="market-stat-card"><h4>6 000+</h4><p>сайтов заблокировано</p></div>
+            <div class="market-stat-card"><h4>500 000 ₸</h4><p>потеряла клиентка на курсе</p></div>
+        </div>
+
+        <div class="grid-3col" style="margin-top: 40px;">
+            <div class="pillar">
+                <i class="fas fa-chart-line icon-large"></i>
+                <h3>Рынок mental health</h3>
+                <p>По оценкам 6Wresearch, рынок психического здоровья в Казахстане демонстрирует устойчивый рост благодаря повышению осведомлённости и государственным инициативам.</p>
+            </div>
+            <div class="pillar">
+                <i class="fas fa-globe icon-large"></i>
+                <h3>Онлайн-терапия 2025–2031</h3>
+                <p>Сегмент онлайн-терапии растёт из-за недостатка доступа к офлайн-специалистам в регионах и предпочтения анонимности.</p>
+            </div>
+            <div class="pillar">
+                <i class="fas fa-users icon-large"></i>
+                <h3>Поколение Z</h3>
+                <p>Молодёжь 13–25 лет — самый быстрорастущий сегмент потребителей психологических услуг. Основные запросы: тревожность, депрессия, РПП.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ЭКОСИСТЕМА — текст централизован -->
+<section id="ecosystem">
+    <div class="container">
+        <h2 class="section-title">Всё для работы в одном месте</h2>
+        <p class="section-sub">Больше никакого зоопарка приложений. Только профессиональные инструменты.</p>
+        
+        <div class="grid-3col">
+            <div class="pillar"><i class="fas fa-lock icon-large"></i><h3>Шифрованный видеозвонок</h3><p>Medical-grade secure. Никто не запишет сессию без вашего ведома.</p></div>
+            <div class="pillar"><i class="fas fa-comment-dots icon-large"></i><h3>Чат + файлы</h3><p>Домашние задания и переписка с клиентом — всё в защищённой среде.</p></div>
+            <div class="pillar"><i class="fas fa-calendar-check icon-large"></i><h3>Умный календарь</h3><p>Автоматическая запись, напоминания клиентам, синхронизация.</p></div>
+            <div class="pillar"><i class="fas fa-newspaper icon-large"></i><h3>Лента новостей</h3><p>Свой блог для клиентов. Публикуйте статьи, получайте реакции.</p></div>
+            <div class="pillar"><i class="fas fa-gamepad icon-large"></i><h3>Игры + анкеты</h3><p>Диагностические мини-игры и тесты для работы с клиентом.</p></div>
+            <div class="pillar"><i class="fas fa-chart-simple icon-large"></i><h3>Аналитика</h3><p>Отслеживайте загрузку, удержание клиентов, эффективность.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ВЕРИФИКАЦИЯ -->
+<section id="verify">
+    <div class="container">
+        <div class="grid-2col">
+            <div class="glass-card" style="padding: 40px;">
+                <i class="fas fa-id-card" style="font-size: 52px; color:#7fc1b5;"></i>
+                <h2 style="font-size: 28px; margin-top: 20px; margin-bottom: 16px;">Только дипломированные специалисты</h2>
+                <p>Каждый психолог проходит модерацию документов: диплом гос.образца, сертификаты КПТ, гештальт и т.д. Клиент видит подтверждение в профиле. Инфоцыгане отсеиваются на входе.</p>
+                <ul style="margin-top: 24px; list-style: none;">
+                    <li><i class="fas fa-check-circle" style="color:#7fc1b5;"></i> Реферальная проверка от сообщества</li>
+                    <li><i class="fas fa-check-circle" style="color:#7fc1b5;"></i> Жалобы — блокировка за 24 часа</li>
+                    <li><i class="fas fa-check-circle" style="color:#7fc1b5;"></i> Рейтинг только от реальных клиентов</li>
+                </ul>
+            </div>
+            <div class="glass-card" style="padding: 40px;">
+                <i class="fas fa-gavel" style="font-size: 52px; color:#e6a17a;"></i>
+                <h3 style="font-size: 24px; margin-bottom: 16px;">Государство ужесточает контроль</h3>
+                <p>Депутаты Мажилиса одобрили законопроект о борьбе с псевдопсихологами. Будет создан реестр психологов с высшим образованием.</p>
+                <div class="quote-text" style="margin-top: 20px;">
+                    <i class="fas fa-quote-left" style="color:#e6a17a;"></i> В психологии пора навести порядок. Вместо четырёхгодичного обучения за три недели делают психолога — с этим надо что-то делать.
+                    <div style="margin-top: 8px; font-size: 14px;">— Ажар Сагандыкова, депутат</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ТАРИФЫ — текст централизован -->
+<section id="pricing">
+    <div class="container">
+        <h2 class="section-title">Честные тарифы</h2>
+        <p class="section-sub">Фиксированная подписка — без комиссии с сессии. Вы зарабатываете больше с каждым клиентом.</p>
+        
+        <div class="grid-3col">
+            <div class="pillar" style="text-align: center;">
+                <h3>Базовый</h3>
+                <div class="price-badge">₸12 900 /мес</div>
+                <p style="margin: 16px 0;">Календарь, чат, видеозвонок, лента новостей.</p>
+                <i class="fas fa-user"></i> до 50 клиентов
+            </div>
+            <div class="pillar" style="text-align: center; border-top: 2px solid #7fc1b5;">
+                <h3>Профессионал</h3>
+                <div class="price-badge">₸24 900 /мес</div>
+                <p style="margin: 16px 0;">+ Игры, анкеты, аналитика, приоритет в поиске.</p>
+                <i class="fas fa-infinity"></i> неограниченно
+            </div>
+            <div class="pillar" style="text-align: center;">
+                <h3>Корпоративный</h3>
+                <div class="price-badge">от ₸49 900 /мес</div>
+                <p>Для клиник, центров и HR-отделов. До 10 психологов.</p>
+                <i class="fas fa-building"></i> B2B модуль
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 36px; font-size: 15px; opacity: 0.85;">*Психолог окупает подписку за 1–2 дополнительных клиента, экономя 15+ часов в месяц на администрировании.</p>
+    </div>
+</section>
+
+<!-- ДЛЯ КЛИЕНТОВ -->
+<section style="padding-bottom: 50px;">
+    <div class="container">
+        <div class="grid-2col">
+            <div class="glass-card" style="padding: 36px;">
+                <i class="fas fa-heart" style="font-size: 48px; color:#7fc1b5;"></i>
+                <h2 style="font-size: 28px; margin-top: 16px; margin-bottom: 20px;">Что получает клиент?</h2>
+                <p><i class="fas fa-check-circle" style="color:#7fc1b5;"></i> Прозрачные дипломы и сертификаты — никаких гадалок</p>
+                <p><i class="fas fa-check-circle" style="color:#7fc1b5;"></i> Лента новостей от своего психолога</p>
+                <p><i class="fas fa-check-circle" style="color:#7fc1b5;"></i> Игры и анкеты для подготовки к сессии</p>
+                <p><i class="fas fa-check-circle" style="color:#7fc1b5;"></i> Рейтинг, который нельзя накрутить</p>
+                <p><i class="fas fa-check-circle" style="color:#7fc1b5;"></i> Защищённый чат и видеосвязь</p>
+            </div>
+            <div class="glass-card" style="padding: 36px;">
+                <i class="fas fa-road" style="font-size: 48px; color:#7fc1b5;"></i>
+                <h2 style="font-size: 28px; margin-top: 16px; margin-bottom: 20px;">Дорожная карта</h2>
+                <ul style="list-style: none;">
+                    <li><i class="fas fa-check-circle" style="color:#2c8c7a;"></i> <strong>Сейчас (MVP):</strong> видео+чат+календарь+новости</li>
+                    <li><i class="fas fa-spinner fa-pulse" style="color:#7fc1b5;"></i> <strong>3 месяца:</strong> игры, анкеты, модерация дипломов</li>
+                    <li><i class="fas fa-mobile-alt" style="color:#7fc1b5;"></i> <strong>6–9 месяцев:</strong> мобильное приложение</li>
+                    <li><i class="fas fa-chart-line" style="color:#7fc1b5;"></i> <strong>12 месяцев:</strong> B2B-подписки и выход в Узбекистан</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; margin: 56px 0 32px;">
+            <a href="#" class="btn-primary" style="background: #2c8c7a; border: none; padding: 14px 48px; border-radius: 40px; font-weight: 600; color: white; cursor: pointer; transition: 0.2s; display: inline-block; text-decoration: none; font-size: 18px;">Присоединиться к экосистеме</a>
+            <p style="margin-top: 28px;">PsyHub — строим инфраструктуру доверия в психологии Казахстана.</p>
+        </div>
+    </div>
+</section>
+
+<div class="container footnote">
+    © 2026 PsyHub. Данные о рынке: 6Wresearch (2026-2031), Inbusiness, hh.kz, Бюро нацстатистики РК, Liter.kz, 24.kz.
+</div>
+
+</body>
+</html>
